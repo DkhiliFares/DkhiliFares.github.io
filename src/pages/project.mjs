@@ -13,7 +13,8 @@ export function project(data,p) {
   <div class="actions"><a class="button primary" href="${e(p.repository)}">Explore the repository</a><a class="text-link" href="#architecture">Follow the architecture</a></div>
   ${cover?`<div class="case-cover">${mediaFigure(cover,'../../',{cover:true})}</div>`:''}
  </header>
- <div class="case-layout wrap"><aside class="case-contents"><p class="eyebrow">In this study</p><nav aria-label="Case study sections">${contents.map(([id,title])=>`<a href="#${id}">${e(title)}</a>`).join('')}</nav><p class="evidence-note">Source reviewed<br>21 November 2026</p></aside>
+ <div class="reading-progress-bar" aria-hidden="true" role="presentation"></div>
+ <div class="case-layout wrap" data-reading-progress><aside class="case-contents"><p class="eyebrow">In this study</p><nav aria-label="Case study sections">${contents.map(([id,title])=>`<a href="#${id}">${e(title)}</a>`).join('')}</nav><p class="evidence-note">Source reviewed<br>21 November 2026</p></aside>
  <div class="case-body">
   <section id="overview"><p class="eyebrow">Overview</p><h2>Objectives & components</h2><div class="two-columns"><div><h3>Objectives</h3><ul>${p.objectives.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div><div><h3>Hardware & software</h3><ul>${p.components.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div></div></section>
   <section id="architecture"><h2>System architecture</h2>${architecture(p)}</section>

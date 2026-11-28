@@ -21,10 +21,20 @@ export function home(data,{contact={ready:false}}={}) {
    <div class="skill-map">
     <svg viewBox="0 0 600 580" aria-hidden="true">
      <g class="skill-orbits"><circle cx="300" cy="290" r="205"/><ellipse cx="300" cy="290" rx="240" ry="110" transform="rotate(-35 300 290)"/><circle cx="300" cy="290" r="85"/></g>
-     <g class="skill-connections">${data.categories.map((c,i)=>{const a=(i*45-90)*Math.PI/180;return `<path data-connection="${c.id}" d="M300 290 Q ${300+Math.cos(a+.4)*120} ${290+Math.sin(a+.4)*120} ${300+Math.cos(a)*220} ${290+Math.sin(a)*220}"/>`;}).join('')}</g>
+     <g class="skill-connections">${data.categories.map((c,i)=>{const total=data.categories.length;const a=(i/total)*2*Math.PI-Math.PI/2;const rx=228,ry=214;const ex=300+rx*Math.cos(a),ey=290+ry*Math.sin(a);return `<path data-connection="${c.id}" d="M300 290 Q ${300+Math.cos(a+.4)*120} ${290+Math.sin(a+.4)*120} ${ex.toFixed(1)} ${ey.toFixed(1)}"/>`;}).join('')}</g>
     </svg>
     <div class="map-core" aria-hidden="true">Computer<br><strong>Engineering</strong></div>
-    ${data.categories.map((c,i)=>`<a class="skill-orbit orbit-${i}" href="#skills-${c.id}" data-skill-category="${c.id}"><span class="orbit-point"></span><span>${e(c.title)}</span></a>`).join('')}
+    ${data.categories.map((c,i)=>{
+      const total=data.categories.length;
+      // distribute evenly around the circle, starting at top (−90°)
+      const angleDeg=(i/total)*360-90;
+      const angleRad=angleDeg*Math.PI/180;
+      // radius in percentage units relative to the 600×580 SVG viewBox mapped to the container
+      const rx=38,ry=37; // % from centre
+      const cx=50+rx*Math.cos(angleRad);
+      const cy=50+ry*Math.sin(angleRad);
+      return `<a class="skill-orbit" style="left:${cx.toFixed(2)}%;top:${cy.toFixed(2)}%" href="#skills-${c.id}" data-skill-category="${c.id}"><span class="orbit-point"></span><span>${e(c.title)}</span></a>`;
+    }).join('')}
     <p class="map-caption mono">Select a connection to explore</p>
    </div>
    <div class="skill-panels">

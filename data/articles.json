@@ -1,1 +1,39 @@
-[]
+[
+  {
+    "id": "gprs-driver-uart-at-commands",
+    "title": "Driving a SIM808 over UART: AT commands and STM32 HAL",
+    "summary": "A walkthrough of the AT command protocol and the STM32 HAL abstractions used to build a bare-metal GPRS driver on an ARM Cortex-M platform.",
+    "publishedAt": "2026-11-21",
+    "visibility": "published",
+    "sections": [
+      {
+        "id": "overview",
+        "title": "What the driver does",
+        "paragraphs": [
+          "The GPRS driver wraps the SIM808 GSM/GPRS module behind a small C API. It sends and receives AT commands over UART, checks response codes, and exposes HTTP GET and POST helpers that the application layer calls without knowing the modem protocol."
+        ]
+      },
+      {
+        "id": "at-commands",
+        "title": "AT command structure",
+        "paragraphs": [
+          "AT commands are ASCII strings terminated by a carriage return. The module replies with an echo, optional intermediate lines, and a final result code such as OK or ERROR. The driver reads bytes into a ring buffer and scans for known terminators rather than blocking on a fixed timeout."
+        ]
+      },
+      {
+        "id": "hal-integration",
+        "title": "STM32 HAL integration",
+        "paragraphs": [
+          "UART reception uses HAL_UART_Receive_IT so the CPU is not blocked during the modem response. The interrupt handler deposits each byte into the ring buffer and sets a flag when a terminator arrives. The main thread checks the flag and processes the buffered response."
+        ]
+      },
+      {
+        "id": "lessons",
+        "title": "What this taught me",
+        "paragraphs": [
+          "AT command timing varies between modules and network conditions. Hardcoded delays hide real synchronisation problems; event-driven reception exposes them and forces a cleaner design. The same pattern — interrupt-driven buffering, explicit state, response parsing — applies to any UART peripheral."
+        ]
+      }
+    ]
+  }
+]
