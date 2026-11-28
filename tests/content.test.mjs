@@ -61,7 +61,7 @@ async function htmlFiles(dir){const found=[];for(const item of await readdir(dir
 test('build excludes draft/private material and resolves local links, anchors and assets under a project subpath',async()=>{
  const oldBase=process.env.BASE_PATH,oldSite=process.env.SITE_URL;process.env.BASE_PATH='/engineering-portfolio/';process.env.SITE_URL='https://example.github.io';
  try{
-  const {outDir,routes}=await build({outDir:path.join(root,'.qa/subpath')});assert.equal(routes.length,18);
+  const {outDir,routes}=await build({outDir:path.join(root,'.qa/subpath')});assert.equal(routes.length,19);
   const homepage=await readFile(path.join(outDir,'index.html'),'utf8');
   for(const label of ['Portrait of Fares Dkhili','Faculty of Sciences of Tunis logo','STMicroelectronics logo','NVIDIA logo','Cisco logo','CSF logo'])assert(homepage.includes(`alt="${label}"`),`Missing accessible image label: ${label}`);
   for(const asset of ['images/profile/fares.webp','images/organizations/fst.webp','images/organizations/stmicroelectronics.webp','images/organizations/nvidia.webp','images/organizations/cisco.webp','images/organizations/csf.webp'])await assert.doesNotReject(()=>stat(path.join(outDir,asset)),`Missing public image ${asset}`);
