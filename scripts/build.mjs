@@ -1,4 +1,4 @@
-import { mkdir, writeFile, copyFile, cp, rm, readFile } from 'node:fs/promises';
+import { mkdir, writeFile, copyFile, cp, rm, readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { root,loadContent,validateContent } from './validate-content.mjs';
@@ -122,7 +122,13 @@ export async function build({outDir=path.join(root,'dist'),data=null}={}){
   <p>${(p.affiliations||[]).map(x=>`${e(x.name)} (${e(x.period)})`).join(' · ')}</p>
  </article>`;
  await page('cv/index.html',{title:'Professional CV',depth:1,page:'cv',body:cvBody});
- await writeFile(path.join(resolved,'cv/fares-dkhili.pdf'),cvPDF(content));
+ // Use the LaTeX-compiled PDF when the CI step has already placed it in dist/cv/.
+ // Fall back to the Node generator when running locally without pdflatex.
+ const compiledPDF = path.join(resolved,'cv','fares-dkhili.pdf');
+ const hasCompiled = await access(compiledPDF).then(()=>true).catch(()=>false);
+ if (!hasCompiled) {
+   await writeFile(compiledPDF, cvPDF(content));
+ }
 
  await page('404.html',{title:'Page not found',page:'404',body:`<section class="wrap error-page"><p class="eyebrow">Connection not found</p><h1>This path ends here.</h1><p>The page may have moved. Return to the portfolio or explore the project archive.</p><div class="actions"><a class="button primary" href="${process.env.BASE_PATH||'/'}index.html">Return home</a><a class="text-link" href="${process.env.BASE_PATH||'/'}projects/index.html">Project archive</a></div></section>`});
  await writeFile(path.join(resolved,'.nojekyll'),'');

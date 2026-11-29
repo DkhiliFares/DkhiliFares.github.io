@@ -1,0 +1,301 @@
+\documentclass[9pt,a4paper]{article}
+
+\usepackage[a4paper,margin=9mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage{fontawesome5}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{etoolbox}
+\usepackage{setspace}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+% Encode real space characters so copied PDF text keeps word boundaries.
+\ifdefined\pdfinterwordspaceon
+  \pdfgentounicode=1
+  \pdfglyphtounicode{space}{0020}
+  \pdfinterwordspaceon
+\fi
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\fboxsep}{0pt}
+\setlength{\tabcolsep}{2pt}
+\setstretch{0.98}
+\emergencystretch=2em
+
+\definecolor{cvblue}{HTML}{104A85}
+\definecolor{cvlightblue}{HTML}{DCEAF5}
+\definecolor{cvgreen}{HTML}{E5F0D8}
+\definecolor{cvgray}{HTML}{7A7A7A}
+\definecolor{cvframe}{HTML}{3377AA}
+\definecolor{cvblack}{HTML}{111111}
+
+\newcommand{\CVName}[1]{%
+  {\fontsize{20}{22}\selectfont\bfseries\color{cvblack}#1}\par
+}
+\newcommand{\CVTagline}[1]{%
+  \vspace{4mm}{\fontsize{11.4}{13}\selectfont\bfseries\color{black!78}#1}\par
+}
+\newcommand{\CVSummary}[1]{%
+  \vspace{1mm}{\fontsize{8.05}{9.25}\selectfont\justifying #1}\par
+}
+
+\newcommand{\SideSection}[1]{%
+  \vspace{0mm}%
+  \colorbox{cvlightblue}{\parbox{\dimexpr\linewidth-0pt\relax}{%
+    \vspace{0.6mm}\hspace{2.0mm}\fontsize{9.9}{10.6}\selectfont\bfseries\color{black!90}#1\vspace{0.5mm}}}%
+  \vspace{0mm}
+}
+
+\newcommand{\ContactItem}[2]{%
+  \begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}m{5.3mm}>{\raggedright\arraybackslash}X@{}}
+    {\color{gray!70}\raisebox{-0.12ex}{#1}} & {\fontsize{8.55}{10.1}\selectfont #2}
+  \end{tabularx}\vspace{0mm}
+}
+
+\newcommand{\EducationEntry}[4]{%
+  \begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{5.3mm}X@{}}
+    \faCalendar*[regular] & {\fontsize{8.4}{9.8}\selectfont\bfseries #1\hfill #2}\\[-0.4mm]
+    & {\fontsize{8.65}{9.9}\selectfont\bfseries\itshape\color{cvblue}#3}\\[-0.2mm]
+    & {\fontsize{7.9}{9.4}\selectfont\itshape\color{black!65}#4}
+  \end{tabularx}\vspace{0.45mm}
+}
+
+\newcommand{\SkillGroup}[2]{%
+  {\fontsize{8.35}{9.1}\selectfont\bfseries\color{cvblue}#1}\par
+  \vspace{0.2mm}
+  {\fontsize{7.35}{8.1}\selectfont #2}\par\vspace{0.35mm}
+}
+
+\newcommand{\SkillLine}[1]{\hspace{5.8mm}{\small\textperiodcentered}\hspace{3.2mm}\textbf{#1}\par}
+\newcommand{\SkillLineNormal}[1]{\hspace{5.8mm}{\small\textperiodcentered}\hspace{3.2mm}#1\par}
+
+\newcommand{\LanguageEntry}[2]{%
+  \begin{tabularx}{\linewidth}{@{}>{\bfseries\fontsize{8.2}{9.5}\selectfont}X>{\bfseries\fontsize{8.2}{9.5}\selectfont}r@{}}
+  #1 & #2
+  \end{tabularx}\vspace{0mm}
+}
+
+\newcommand{\SideEntry}[2]{%
+  \begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}p{5.3mm}X@{}}
+    {\color{gray!70}#1} & {\fontsize{7.8}{8.8}\selectfont\raggedright\arraybackslash #2}
+  \end{tabularx}\vspace{0.1mm}
+}
+
+\newcommand{\MainRibbon}[2]{%
+  \colorbox{cvgreen}{\parbox{\linewidth}{%
+    \vspace{0.8mm}\hspace{1mm}%
+    {\fontsize{11.1}{12.2}\selectfont\bfseries\itshape #1}%
+    \ifstrempty{#2}{}{\hspace{1.1mm}|\hspace{1.1mm}{\fontsize{8.6}{10}\selectfont\itshape\color{cvblue}#2}}%
+    \vspace{0.8mm}}}%
+  \par
+}
+
+\newcommand{\WorkingHeader}{%
+  \colorbox{cvlightblue}{\parbox{\linewidth}{%
+  \vspace{0.7mm}\hspace{6mm}{\fontsize{10.6}{11.4}\selectfont\bfseries\faCog\hspace{7mm}PROFESSIONAL EXPERIENCE}\vspace{0.8mm}}}%
+  \par
+}
+
+\newcommand{\ProjectsHeader}{%
+  \colorbox{cvlightblue}{\parbox{\linewidth}{%
+  \vspace{0.7mm}\hspace{6mm}{\fontsize{10.6}{11.4}\selectfont\bfseries\faCode\hspace{7mm}PROJECTS}\vspace{0.8mm}}}%
+  \par
+}
+
+\newcommand{\ProjectRibbon}[3]{%
+  \colorbox{cvgreen}{\parbox{\linewidth}{%
+    \vspace{0.8mm}\hspace{1mm}%
+    \makebox[\dimexpr\linewidth-2mm\relax]{%
+      {\fontsize{11.1}{12.2}\selectfont\bfseries\itshape #1}%
+      \hspace{1.1mm}{\fontsize{8.6}{10}\selectfont\itshape\color{cvblue}\href{#2}{\faGithub}}%
+      \hfill{\fontsize{8.2}{10}\selectfont\bfseries\color{cvblue}#3}%
+    }%
+    \vspace{0.8mm}}}%
+  \par
+}
+
+\newcommand{\ExperienceMeta}[2]{%
+  \vspace{1mm}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedleft\arraybackslash}X@{}}
+    {\fontsize{8.1}{9.5}\selectfont\faCalendar*[regular]\hspace{1.7mm}\textbf{#1}}
+    & \ifstrempty{#2}{}{{\fontsize{8.1}{9.5}\selectfont\color{black!70}\faMapMarker*\hspace{1.3mm}\textbf{#2}}}
+  \end{tabularx}
+  \vspace{1.5mm}
+}
+
+\newcommand{\MainText}[1]{{\fontsize{8.7}{10.6}\selectfont\justifying #1}\par\vspace{1.5mm}}
+
+\newcommand{\RoleTitle}[1]{%
+  \vspace{1.1mm}{\fontsize{8.9}{10.2}\selectfont\bfseries\color{cvblue}\hspace{1.8mm}\raisebox{.15ex}{\scriptsize$\blacksquare$}\hspace{3.2mm}#1}\par\vspace{0.75mm}
+}
+
+\newenvironment{CVBullets}{%
+  \begin{itemize}[leftmargin=9.2mm,label={-},labelsep=3.2mm,itemsep=0.45mm,topsep=0.3mm,parsep=0pt,partopsep=0pt]
+  \fontsize{8.7}{10.4}\selectfont
+}{\end{itemize}}
+
+\newcommand{\Keywords}[1]{%
+  \vspace{1.0mm}{\fontsize{8.0}{9.5}\selectfont\color{cvgray}\textbf{Key words: }{\color{black}\bfseries\itshape #1}}\par\vspace{1.6mm}
+}
+
+\newtcolorbox{SidebarBox}[1][]{
+  enhanced,
+  colback=white,
+  colframe=cvlightblue!90!cvframe,
+  boxrule=.38pt,
+  sharp corners,
+  left=0mm,right=0mm,top=0mm,bottom=0mm,
+  boxsep=0mm,
+  #1
+}
+
+\newtcolorbox{MainBox}[1][]{
+  enhanced,
+  colback=white,
+  colframe=cvframe,
+  boxrule=.75pt,
+  arc=5.2mm,
+  sharp corners=southeast,
+  left=2mm,right=2mm,top=0mm,bottom=1.0mm,
+  boxsep=0mm,
+  #1
+}
+
+\newtcolorbox{MainBoxContinue}[1][]{
+  enhanced,
+  colback=white,
+  colframe=cvframe,
+  boxrule=.75pt,
+  sharp corners,
+  left=2mm,right=2mm,top=1.5mm,bottom=1.0mm,
+  boxsep=0mm,
+  #1
+}
+
+\newcommand{\PageFrame}{%
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[cvlightblue!95!cvframe,line width=.32pt]
+  ([xshift=9mm,yshift=-9mm]current page.north west)
+  rectangle
+  ([xshift=-9mm,yshift=9mm]current page.south east);
+\end{tikzpicture}%
+}
+
+\newcommand{\CompactSkillGroup}[2]{%
+  {\fontsize{8.0}{9.0}\selectfont\bfseries\color{cvblue}#1}\par
+  {\fontsize{7.35}{8.1}\selectfont\bfseries\raggedright #2\par}\vspace{0mm}
+}
+
+\begin{document}
+
+\PageFrame
+\CVName{DKHILI FARES}
+\CVTagline{Computer Engineer | AI, Linux, Networks \& Cybersecurity}
+\CVSummary{Computer engineer focused on AI tools, Linux, networking, and cybersecurity. Developed AI tools for engineering workflows and built an encrypted access system and monitored enterprise network.}
+\vspace{1.5mm}
+
+\noindent
+\begin{minipage}[t]{0.286\textwidth}
+\begin{SidebarBox}[height=250mm]
+  \SideSection{CONTACTS}
+  \ContactItem{\faPhone}{+216 27 491 238}
+  \ContactItem{\faMapMarker*}{El Manar, Tunis, Tunisia}
+  \ContactItem{\faEnvelope[regular]}{\href{mailto:Dkhili.fares2002@gmail.com}{Dkhili.fares2002@gmail.com}}
+  \ContactItem{\faLinkedin}{\href{https://www.linkedin.com/in/fares-dkhili-018b17303/}{Fares Dkhili}}
+  \ContactItem{\faGithub}{\href{https://github.com/DkhiliFares}{DkhiliFares}}
+
+  \SideSection{EDUCATION}
+  \EducationEntry{2023--2026}{Tunisia}{National Engineering Degree in\newline Applied Sciences and Technology\newline Specialization: Computer Science\newline Major: Computer Engineering}{Faculty of Sciences of Tunis}
+  \EducationEntry{2021--2023}{Tunisia}{Preparatory Cycle, Math \& CS}{Faculty of Sciences of Tunis}
+
+  \SideSection{SKILLS}
+  \CompactSkillGroup{AI \& Automation}{Python, OpenCV, face recognition, LLM integration, AI agents, VS Code Copilot}
+  \CompactSkillGroup{Linux \& DevOps}{Linux, Bash, SSH, Buildroot, cross-compilation; Git/GitHub, Docker, Jenkins, CI/CD}
+  \CompactSkillGroup{Networking}{VLAN, routing, ACL, Cisco CLI, EVE-NG, Packet Tracer, Wireshark, Zabbix, Akvorado}
+  \CompactSkillGroup{Cybersecurity}{Multi-factor authentication, AES-128-CCM, cryptography and forensics CTF challenges}
+  \CompactSkillGroup{Software \& Cloud}{Python, C/C++, Flask, HTTP APIs, AWS, Azure, Power BI, dashboards}
+
+  \SideSection{CERTIFICATIONS}
+  \SideEntry{\faCertificate}{\href{https://www.linkedin.com/in/fares-dkhili-018b17303/recent-activity/all/}{\textbf{CCNA: Introduction to Networks}}\newline Cisco, Oct.\ 2024}
+  \SideEntry{\faCertificate}{\href{https://learn.nvidia.com/certificates?id=Z4jS_G2wT_uK63hkrrwHAw}{\textbf{Fundamentals of Deep Learning}}\newline NVIDIA, Apr.\ 2025}
+
+  \SideSection{LANGUAGES}
+  \hspace{4mm}\begin{minipage}{0.91\linewidth}
+  \LanguageEntry{Arabic}{Native}
+  \LanguageEntry{French}{B2}
+  \LanguageEntry{English}{B2}
+  \end{minipage}
+
+  \SideSection{AWARDS}
+  \SideEntry{\faTrophy}{\href{https://www.linkedin.com/posts/fares-dkhili-018b17303_cybersecurity-ctf-activity-7322699787982528512-YMcf?utm_source=share\&utm_medium=member_desktop\&rcm=ACoAAE2V9FQBl97M7EPoPtI-0a16X0hT_ahlsmk}{\textbf{3rd Place, CTF 101}}\newline Securinet FST, Apr.\ 2025}
+
+  \SideSection{AFFILIATIONS}
+  \SideEntry{\faUsers}{\textbf{Securinets FST Tunis}\newline 2024--2025}
+  \SideEntry{\faRobot}{\textbf{ATIA FST: AI Club}\newline 2025--2026}
+  \SideEntry{\faGoogle}{\textbf{GDG on Campus: FST}\newline 2023--2025}
+\end{SidebarBox}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.708\textwidth}
+\begin{MainBox}[height=250mm]
+  \WorkingHeader
+
+  \MainRibbon{End-of-Study Internship (PFE)}{STMicroelectronics}
+  \ExperienceMeta{Feb.--Aug.\ 2026}{Tunis, Tunisia}
+  \RoleTitle{AI Tooling and Software Benchmarking}
+  \begin{CVBullets}
+    \item Built a \textbf{VS Code Copilot agent} to automate project creation, porting, builds, and debug setup, increasing project creation speed by \textbf{400\%}.
+    \item Developed an \textbf{AI diagnostics chatbot} that analyzed benchmark results, identified root causes, and recommended memory optimizations.
+    \item Compared performance and memory data across vendor software ecosystems and presented actionable findings to STMicroelectronics marketing.
+  \end{CVBullets}
+  \Keywords{AI agents, LLM integration, VS Code Copilot, automation, performance analysis}
+
+  \MainRibbon{Summer Internship}{STMicroelectronics}
+  \ExperienceMeta{Jul.--Aug.\ 2025}{Tunis, Tunisia}
+  \RoleTitle{Software Portability and Performance Testing}
+  \begin{CVBullets}
+    \item Ported CoreMark-PRO from Linux by replacing POSIX dependencies and adapting its portability layer for ARM platforms.
+    \item Profiled performance and memory use across test platforms; tuned build configuration and memory allocation.
+  \end{CVBullets}
+  \Keywords{Linux, POSIX, software portability, benchmarking, performance profiling}
+
+  \MainRibbon{Summer Internship}{Vicom Consulting}
+  \ExperienceMeta{Aug.\ 2024}{Tunis, Tunisia}
+  \RoleTitle{Linux Application Deployment}
+  \begin{CVBullets}
+    \item Cross-compiled a Qt application for Linux on Raspberry Pi using a custom ARM toolchain and adapted its build system.
+    \item Deployed over SSH and validated the application on the target system.
+  \end{CVBullets}
+  \Keywords{Linux, Qt, cross-compilation, build systems, SSH}
+
+  \ProjectsHeader
+
+  \ProjectRibbon{SecureAccess -- Multi-Factor Authentication}{https://github.com/DkhiliFares/SecureAccess}{May 2025}
+  \MainText{Built an access-control system combining \textbf{facial recognition, RFID, and PIN authentication}, with a Flask administration dashboard deployed on AWS. Protected face images using \textbf{AES-128-CCM authenticated encryption}; the server stores encrypted files and decrypts only in memory for authorized viewing.}
+  \Keywords{Cybersecurity, MFA, Python, OpenCV, Flask, AWS, AES-128-CCM}
+
+  \ProjectRibbon{Enterprise Network Administration}{https://github.com/DkhiliFares/Network_Administration_Project}{Mar.\ 2025}
+  \MainText{Designed a \textbf{multi-VLAN enterprise network} in EVE-NG using Cisco virtual devices. Added \textbf{Zabbix monitoring} and \textbf{Akvorado traffic analytics} to observe network health and traffic.}
+  \Keywords{Networking, VLAN, Cisco, EVE-NG, Zabbix, Akvorado, Wireshark}
+
+  \ProjectRibbon{Linux Build and Deployment}{https://github.com/DkhiliFares/Embedded-linux-cross-compilation}{Nov.\ 2025}
+  \MainText{Built an \textbf{ARM cross-compilation toolchain} and generated minimal \textbf{Buildroot Linux images} for Raspberry Pi and BeagleBone Black.}
+  \Keywords{Linux, Buildroot, GCC, U-Boot, cross-compilation}
+\end{MainBox}
+\end{minipage}
+
+\end{document}

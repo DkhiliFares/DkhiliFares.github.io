@@ -55,6 +55,28 @@ jobs:
             export BASE_PATH="/$REPOSITORY/"
           fi
           npm run build
+      - name: Compile CV PDF from LaTeX source
+        run: |
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            texlive-fonts-extra \
+            texlive-pictures \
+            texlive-science \
+            lmodern \
+            perl
+          # fontawesome5 ships in texlive-fonts-extra on recent Ubuntu;
+          # if the installed version is older, fetch it from CTAN via tlmgr.
+          if ! kpsewhich fontawesome5.sty > /dev/null 2>&1; then
+            sudo tlmgr update --self
+            sudo tlmgr install fontawesome5
+          fi
+          mkdir -p dist/cv
+          pdflatex -interaction=nonstopmode -output-directory=dist/cv public/cv/fares-dkhili.tex
+          # Run twice so TikZ page-frame overlay resolves correctly
+          pdflatex -interaction=nonstopmode -output-directory=dist/cv public/cv/fares-dkhili.tex
+          rm -f dist/cv/fares-dkhili.aux dist/cv/fares-dkhili.log dist/cv/fares-dkhili.out
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
